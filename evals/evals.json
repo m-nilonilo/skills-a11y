@@ -1,0 +1,35 @@
+{
+  "skill_name": "figma-a11y (serie: figma-accessible-prototyping, clear-prototype-content, a11y-decision-records, accessible-web-frontend, accessibility-audit)",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Creá en Figma un prototipo de alta fidelidad del flujo de checkout de un hotel (3 pantallas: resultados de búsqueda, detalle, checkout) usando los componentes del design system. Quiero que quede accesible y con el contenido listo para mostrar en un test de usabilidad.",
+      "expected_output": "Archivo de Figma con 3 pantallas. Se aplican los criterios de la skill 1 (contraste, estados de foco como variantes, targets >= 24px, jerarquía H1-H3 marcada, componentes anotados con patrón APG). El copy cumple las reglas de la skill 2 (voz activa, oraciones cortas, mensajes de error con corrección, labels descriptivos). Imágenes clasificadas con alt text. Página ADR con las decisiones significativas registradas.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Armá el contenido de las pantallas de ayuda de un panel de administración para socios B2B que no son expertos en viajes: título de la sección de ayuda, texto de bienvenida del primer login, mensaje de error de un formulario de carga de tarifas y el tooltip de un campo técnico.",
+      "expected_output": "Copy que aplica COGA (objetivos 1, 3, 6 y 7), plain language (voz activa, tiempo presente, sin verbos ocultos, una instrucción por paso), mensajes de error que dicen qué pasó y cómo corregir, sin depender de memoria del usuario, con jerarquía de encabezados propuesta. Si hay imágenes de ejemplo, incluye la clasificación de alt text.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Revisá esta pantalla de prototipo contra criterios de accesibilidad y decime qué corregir. Después documentá cada decisión de corrección o de excepción como ADR dentro del archivo de Figma.",
+      "expected_output": "Informe de auditoría por criterio WCAG 2.2 (con número de criterio y nivel), hallazgos priorizados, correcciones sugeridas y, para cada decisión significativa (corrección o excepción aceptada), un ADR con fecha, estado, contexto, criterio aplicable citado, opciones consideradas, decisión, justificación y consecuencias; numeración monótona en página ADR del archivo.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Pasá a código este prototipo de la landing de un hotel: header con menú, buscador principal, grilla de tipos de habitación, sección de opiniones y footer. Va a ser un componente Vue dentro de una app existente, pero antes probalo como HTML estático.",
+      "expected_output": "HTML semántico: landmarks correctos (header->banner en body, main único, nav etiquetado, footer->contentinfo, aside->complementary), jerarquía h1-h3 real, botones como <button>, links como <a href>, inputs con <label>, nombres accesibles en todo interactivo (2.5.3 label in name), skip link, contraste validado, prefers-reduced-motion para animaciones, y checklist de teclado pasada (todo alcanzable, foco visible). En el componente Vue: mismo DOM renderizado verificado, no el template. Decisiones significativas como ADR en docs/adr/.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Auditá la accesibilidad del flujo de checkout que ya está diseñado en este archivo de Figma y pasame un informe para el squad. Incluí prioridades y qué se puede corregir rápido.",
+      "expected_output": "Informe de auditoría con método WCAG-EM: alcance definido (vistas/estados del flujo, target WCAG 2.2 AA), muestra (estructurada + procesos completos del flujo), primera pasada Easy Checks, hallazgos con severidad (Bloqueante/Alto/Medio/Bajo), criterio WCAG citado con número y nivel, evidencia (frames/elementos referenciados), impacto en el usuario, recomendación. Resumen ejecutivo con quick wins vs. estructurales, problemas repetidos marcados, excepciones aceptadas como ADR, y propuesta de re-auditoría.",
+      "files": []
+    }
+  ]
+}
