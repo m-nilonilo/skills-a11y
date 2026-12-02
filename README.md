@@ -79,6 +79,10 @@ cp -r /tmp/figma-a11y/*-*/ .claude/skills/
 
 Más la conexión a Figma (una vez): `claude plugin install figma@claude-plugins-official` (recomendado; trae el MCP y las skills oficiales de Figma) o `claude mcp add --transport http figma https://mcp.figma.com/mcp`.
 
+### Claude App
+
+Descargando los archivos, comprimis la carpeta y la cargas dentro de la app de Claude como Skill personalizada siguiendo la ruta: Configuración>Personalización>Skills> + Agregar > Subir Skill
+
 
 
 ## Licencias y atribución

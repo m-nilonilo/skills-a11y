@@ -5,7 +5,7 @@ description: >
   con método oficial WCAG-EM del W3C (alcance, muestra representativa, evaluación, reporte)
   y Easy Checks como primera pasada. Aplica a archivos de Figma, prototipos, HTML/código
   front-end de cualquier framework, sitios publicados, componentes o capturas. Entrega un
-  informe con hallazgos por severidad, evidencia, criterio WCAG citado con número, pasos para
+  informe con hallazgos por severidad, evidencia, criterio WCAG 2.2 citado con número, pasos para
   reproducir y recomendaciones priorizadas. Usar SIEMPRE que se pida auditar, revisar,
   evaluar, validar o chequear la accesibilidad de algo ya existente ("auditá este diseño",
   "revisá si esta pantalla es accesible", "informe de accesibilidad", "chequear accesibilidad"),
@@ -45,8 +45,19 @@ Vistas comunes (desde el punto de entrada y header/nav/footer), funcionalidad es
 ### 4. Evaluar
 Primera pasada con **Easy Checks** (13 chequeos rápidos — ver referencia), luego evaluación completa por criterio del target: por cada muestra (4.1) y cada proceso completo (4.2). Comparar resultados estructurado vs. aleatorio (4.3): si lo aleatorio revela problemas sistémicos, ampliar la muestra. Documentar mientras se evalúa: descripción, evidencia (captura), cómo reproducir, severidad.
 
+### 4.1. Keyboard Navigation Testing (Solo para artefactos web/código)
+Para cualquier artefacto HTML, URL o código: verificar navegación por teclado completa.
+- **Tab**: recorrer todos los elementos interactivos en orden lógico (secuencia esperada).
+- **Focus visible**: cada elemento debe mostrar indicador de foco claro (no confundir con navegación del navegador).
+- **Focus trap**: detectar si el foco queda atrapado (ej. en modales sin cierre, menús infinitos).
+- **Shift+Tab**: retroceso funcional.
+- **Enter/Espacio**: activación de botones.
+- **Flechas**: para componentes complejos (sliders, menúes, tabs — según patrón APG).
+
+Documentar: orden de foco, visibilidad de indicador (contraste, estilo), si hay trampa o desorden, severidad (bloquea flujo = bloqueante).
+
 ### 5. Reportar
-Informe con la plantilla de `references/audit-report.md`: resumen ejecutivo, alcance y método, hallazgos por severidad (🔴 Bloqueante / 🟠 Alto / 🟡 Medio / 🔵 Bajo) con criterio WCAG citado con número, conformidad por criterio, problemas repetidos, excepciones → ADRs, próximos pasos priorizados. Al menos un ejemplo por criterio no cumplido; marcar lo repetido.
+Informe con la plantilla de `references/audit-report.md`: resumen ejecutivo, alcance y método, hallazgos por severidad (🔴 Bloqueante / 🟠 Alto / 🟡 Medio / 🔵 Bajo) con criterio WCAG citado con número y nivel (A, AA, AAA), conformidad por criterio, problemas repetidos, excepciones → ADRs, próximos pasos priorizados. Al menos un ejemplo por criterio no cumplido; marcar lo repetido.
 
 ## Por tipo de artefacto
 
@@ -59,10 +70,12 @@ Informe con la plantilla de `references/audit-report.md`: resumen ejecutivo, alc
 - [ ] Alcance explícito: qué entra, qué no, target de conformidad.
 - [ ] Muestra definida (estructurada + aleatoria + procesos completos).
 - [ ] Easy Checks corrida como primera pasada.
+- [ ] **Si es web/código: Keyboard Navigation Testing completado** (Tab, focus visible, focus trap, Shift+Tab, Enter/Espacio, flechas según patrón).
 - [ ] Cada hallazgo con: severidad, criterio citado con número, evidencia, pasos, impacto, recomendación.
 - [ ] Un ejemplo por criterio no cumplido; problemas repetidos marcados.
 - [ ] Excepciones aceptadas registradas como ADR.
 - [ ] Resumen ejecutivo con prioridades accionables (quick wins vs. estructurales).
+- [ ] Reporte entregado en Google Sheet o Excel con 4 hojas: Hallazgos | Resumen | Patrones | Criterios de severidad.
 - [ ] Propuesta de re-auditoría después de las correcciones.
 
 ## Referencias
@@ -70,3 +83,5 @@ Informe con la plantilla de `references/audit-report.md`: resumen ejecutivo, alc
 - `references/wcag-em-method.md` — los 5 pasos de WCAG-EM con sus Methodology Requirements.
 - `references/easy-checks.md` — los 13 chequeos de primera pasada del W3C (fuente en draft).
 - `references/audit-report.md` — severidad, qué documentar (5.1) y plantillas de informe y hallazgo.
+- `references/keyboard-navigation-testing.md` — guía completa para Paso 4.1 (Tab, focus visible, focus trap, flechas, Enter/Espacio).
+- `references/report-structure-spreadsheet.md` — estructura de Google Sheet / Excel con 4 hojas: Hallazgos | Resumen | Patrones | Criterios.
